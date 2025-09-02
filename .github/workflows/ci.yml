@@ -32,6 +32,10 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential python3-dev libev-dev
       - name: Run Odoo Server
         run: |
           git clone --depth 1 https://github.com/odoo/odoo.git --branch ${{ matrix.odoo-version }} odoo
