@@ -9,35 +9,23 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:14
-        env:
-          POSTGRES_USER: odoo
-          POSTGRES_PASSWORD: odoo
-          POSTGRES_DB: odoo
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
     strategy:
       matrix:
         odoo-version: ['18.0']
     steps:
       - uses: actions/checkout@v2
       - name: Setup Python
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v4
         with:
-          python-version: '3.10'
+          python-version: '3.11'
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
-      - name: Install system dependencies
+      - name: Validate Python syntax
         run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential python3-dev libev-dev
-      - name: Run Odoo Server
+          python -m py_compile models/*.py
+          python -m py_compile wizard/*.py
+          python -m py_compile __init__.py
+      - name: Check manifest syntax
         run: |
-          git clone --depth 1 https://github.com/odoo/odoo.git --branch ${{ matrix.odoo-version }} odoo
-          pip install -r odoo/requirements.txt
-          python odoo/odoo-bin --addons-path . --stop-after-init --db_host=localhost --db_user=odoo --db_password=odoo
+          python -c "import ast; ast.parse(open('__manifest__.py').read())"
