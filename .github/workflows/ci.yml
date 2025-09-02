@@ -9,6 +9,17 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:14
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: odoo
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
     strategy:
       matrix:
         odoo-version: ['18.0']
@@ -23,5 +34,6 @@ jobs:
           pip install -r requirements.txt
       - name: Run Odoo Server
         run: |
-          pip install odoo==${{ matrix.odoo-version }}
-          odoo -c odoo.conf --addons-path=. --stop-after-init
+          git clone --depth 1 https://github.com/odoo/odoo.git --branch ${{ matrix.odoo-version }} odoo
+          pip install -r odoo/requirements.txt
+          python odoo/odoo-bin --addons-path . --stop-after-init --db_host=localhost --db_user=odoo --db_password=odoo
