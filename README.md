@@ -24,7 +24,7 @@ Hide menu items for specific users in Odoo through a simple and intuitive interf
 
 1. Clone or download this module into your Odoo addons directory:
    ```bash
-   git clone https://github.com/<username>/odoo-hide-menu-user.git
+   git clone https://github.com/kurosakiaduma/odoo-hide-menu-user.git
    ```
 2. Install Python dependencies:
    ```bash
