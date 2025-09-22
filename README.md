@@ -1,6 +1,6 @@
 # Hide Any Menu User Wise
 
-[![CI](https://github.com/<username>/odoo-hide-menu-user/actions/workflows/ci.yml/badge.svg)](https://github.com/<username>/odoo-hide-menu-user/actions)
+[![CI](https://github.com/kurosakiaduma/odoo-hide-menu-user/actions/workflows/ci.yml/badge.svg)](https://github.com/kurosakiaduma/odoo-hide-menu-user/actions)
 
 Hide menu items for specific users in Odoo through a simple and intuitive interface.
 
